@@ -4,13 +4,10 @@ This page explains how to install Sonorium on a Windows PC or Windows Server, fr
 
 Other ways to run Sonorium: [Home Assistant app](Getting-Started-Home-Assistant) · [Docker](Getting-Started-Docker) · [Compare them](Getting-Started)
 
-The Windows app runs Sonorium on a Windows PC or Windows Server, with no Home Assistant needed. It has three parts:
+The Windows app runs Sonorium on a Windows PC or Windows Server, with no Home Assistant needed. You use it in two places:
 
-- **Sonorium**: the program that mixes the themes and streams them to your speakers. It runs in the background and has no window; you use it through its web page.
-- **The tray icon**: the Sonorium icon by the clock. Its menu starts, stops and opens Sonorium, and its settings window holds the settings that decide how Sonorium runs on this PC: the port, the folders, the connections and updates.
-- **The updater**: finds a new version on GitHub, installs it and starts everything again.
-
-Think of Sonorium as an engine and the tray icon as its dashboard: the dashboard starts and stops the engine and shows how it's running, but what plays is chosen in Sonorium's web page.
+- **Sonorium's web page**, in your browser: channels, themes, speakers and everything that plays.
+- **The tray icon**, by the clock: starting and stopping Sonorium, and its settings window for the port, the folders, the connections and updates.
 
 ## Contents
 
@@ -36,7 +33,7 @@ Think of Sonorium as an engine and the tray icon as its dashboard: the dashboard
 ## Requirements
 
 - Windows 10 version 2004 or later, Windows 11, or Windows Server 2025; 64-bit.
-- About 335 MB of free disk space (the installer shows the exact amount).
+- About 335 MB of free disk space.
 - Speakers on the same network as the PC: Google Cast, Sonos, DLNA, AirPlay, LinkPlay or HEOS. Sonorium finds them on the network.
 - Home Assistant and an MQTT broker are optional. With Home Assistant connected, Sonorium can also play to Home Assistant's speakers and use its floors and areas.
 
@@ -46,14 +43,12 @@ The installer is self-contained: nothing else needs installing.
 
 ## For me only, or for all users?
 
-The installer asks this first. The choice decides where Sonorium is installed and how it can run.
+The installer asks this first. The choice decides how Sonorium can run.
 
 | | Install for me only | Install for all users |
 |---|---|---|
 | Administrator permission | Not needed | Needed once, to install |
-| Installed in | `%LOCALAPPDATA%\Programs\Sonorium` | `C:\Program Files\Sonorium` |
 | Sonorium runs | While you're signed in to Windows | While you're signed in, or as a Windows service |
-| Updates | Install without a prompt | Install without a prompt |
 | Firewall | Windows asks to allow it the first time | Allowed by the installer |
 
 **As a Windows service**, Sonorium starts with Windows, before anyone signs in, and keeps playing when you sign out. Pick this for a PC that plays sound around the clock, such as a PC in a closet or a home server. A service is like the heating in a building: it runs whether or not anyone is in the room.
@@ -66,8 +61,9 @@ You can switch between the two later on the **General** page, as long as Sonoriu
 
 ## Installing
 
-1. Open the [Releases page](https://github.com/synssins/sonorium/releases) and download `Sonorium-Setup-<version>.exe` from the newest release.
-2. Run the downloaded file.
+**1:** On the [Releases page](https://github.com/synssins/sonorium/releases), click `Sonorium-Setup-<version>.exe` under the newest release to download it.
+
+**2:** Open the downloaded file.
 
 The installer isn't signed yet. Windows SmartScreen may show **Windows protected your PC**: click **More info**, then **Run anyway**.
 
@@ -84,8 +80,6 @@ The installer isn't signed yet. Windows SmartScreen may show **Windows protected
 **3:** Click **Next**.
 
 ![The install folder, then Next](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-install-me-3.png)
-
-The installer shows where Sonorium will be installed: `%LOCALAPPDATA%\Programs\Sonorium`.
 
 **4:** Click **Next**.
 
@@ -119,8 +113,6 @@ The installer shows where Sonorium will be installed: `%LOCALAPPDATA%\Programs\S
 
 ![The install folder, then Next](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-install-all-3.png)
 
-Sonorium is installed in `C:\Program Files\Sonorium`.
-
 **5:** Click **Next**.
 
 ![Tick the service, then Next](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-install-all-4.png)
@@ -137,11 +129,7 @@ Sonorium is installed in `C:\Program Files\Sonorium`.
 
 **9:** Leave **Start Sonorium** ticked and click **Finish**.
 
-The installer also sets up:
-
-- the **Sonorium** service, which you, the user who installed it, can start and stop without administrator permission;
-- Windows Firewall rules that let speakers and phones on your network reach Sonorium;
-- a scheduled task, **Sonorium Update**, that installs updates without asking for administrator permission each time.
+You, the user who installed Sonorium, can then start, stop and update it without administrator permission.
 
 To install for all users without the service, leave step 6 out.
 
@@ -165,7 +153,7 @@ A new Sonorium needs its first account:
 
 **4:** Create the admin account Sonorium asks for. This account signs you in to Sonorium's web page from any device on your network.
 
-Sonorium copies its bundled themes into the themes folder on the first start, so there is something to play straight away. What to do next in the web page is in [What's next](#whats-next).
+Sonorium comes with three themes, so there is something to play straight away. What to do next in the web page is in [What's next](#whats-next).
 
 ---
 
@@ -175,7 +163,7 @@ Sonorium copies its bundled themes into the themes folder on the first start, so
 
 ![The tray menu](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-tray-menu.png)
 
-**A. Status:** the dot and the first line show whether Sonorium is running, starting or stopped. The second line shows how many channels are playing and the address of the web page on this PC.
+**A. Status:** the dot and the first line show whether Sonorium is running, starting or stopped. The second line shows the address of the web page on this PC, and how many channels are playing when any are.
 
 **B. Open Sonorium:** opens Sonorium's web page in your browser.
 
@@ -185,7 +173,7 @@ Sonorium copies its bundled themes into the themes folder on the first start, so
 
 **E. Stop Sonorium:** stops Sonorium; speakers stop playing. While Sonorium is stopped, this item reads **Start Sonorium**.
 
-**F. Check for updates…:** opens the **Updates** page and checks GitHub for a newer version. A dot next to it means an update is waiting.
+**F. Check for updates…:** opens the **Updates** page and checks for a newer version. A dot next to it means an update is waiting.
 
 **G. Logs…:** opens the **Logs** page.
 
@@ -225,21 +213,19 @@ What Sonorium plays, and on which speakers, is set in Sonorium's web page; this 
 
 **D. Port:** the network port of Sonorium's web page and of the streams speakers play: `8008` by default. The line under it shows the address other devices use. Change it only when another program already uses 8008: [Changing the port](#changing-the-port).
 
-**E. Stream address for speakers:** **Automatic** by default: Sonorium works out the address speakers use to fetch its streams. Type an address, such as `http://192.0.2.10:8008`, only when speakers can't reach the PC by the address Sonorium picks, for example on a PC with several network adapters. Sonorium restarts to use it.
+**E. Stream address for speakers:** **Automatic** by default. Type an address, such as `http://192.0.2.10:8008`, only when speakers can't reach the PC by the address Sonorium picks, for example on a PC with several network adapters. Sonorium restarts to use it.
 
-**F. Channels:** how many channels can play at the same time, from 1 to 10: 6 by default. Each playing channel uses some of the PC's processor. Sonorium restarts to use it.
+**F. Channels:** 6 by default. Each playing channel uses some of the PC's processor. Sonorium restarts to use it.
 
 ### Folders
 
 ![The Folders page](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-console-folders.png)
 
-**A. Themes:** the folder of theme folders, one folder per theme. Per user: `Music\Sonorium`. As a service: `C:\ProgramData\Sonorium\Themes`.
+**A. Themes:** one folder per theme.
 
-**B. Settings and data:** channels, playlists, speakers, plugins and accounts. Per user: `Documents\Sonorium`. As a service: `C:\ProgramData\Sonorium\Data`.
+**B. Settings and data:** also holds the accounts.
 
-**C. Logs:** Sonorium's log files, one per day, kept for 7 days. Per user: `%LOCALAPPDATA%\Sonorium\Logs`. As a service: `C:\ProgramData\Sonorium\Logs`.
-
-**D. Program:** where Sonorium is installed.
+**C. Logs** and **D. Program:** **Open** only; they can't be moved.
 
 **Browse…** moves a folder (see [Moving the themes or data folder](#moving-the-themes-or-data-folder)). **Open** shows the folder in File Explorer.
 
@@ -249,19 +235,19 @@ What Sonorium plays, and on which speakers, is set in Sonorium's web page; this 
 
 A field is saved when you click away from it or press Tab; Sonorium then restarts to use it.
 
-**A. Use Home Assistant:** on, Sonorium plays to Home Assistant's speakers and uses its floors and areas. Off removes the saved address and token.
+**A. Use Home Assistant:** turning it off removes the saved address and token.
 
 **B. Address:** Home Assistant's address, for example `http://homeassistant.local:8123`.
 
-**C. Access token:** a long-lived access token from your Home Assistant profile (in Home Assistant: your profile, **Security**, **Long-lived access tokens**, **Create token**). After saving, the box shows dots instead of the token; leaving it empty keeps the saved token. **Test** tries the address and token as typed, without saving them.
+**C. Access token:** create one in Home Assistant: your profile, **Security**, **Long-lived access tokens**, **Create token**. After saving, the box shows dots instead of the token; leaving it empty keeps the saved token. **Test** tries the address and token as typed, without saving them.
 
-**D. Use MQTT:** on, Sonorium's channels appear in Home Assistant, for dashboards and automations.
+**D. Use MQTT:** needs an MQTT broker, such as Home Assistant's Mosquitto broker add-on. Turning it off removes the saved broker and login.
 
 **E. Broker:** the MQTT broker's address and port (`1883` by default).
 
 **F. Username and password:** the broker login. **Test** tries the values as typed.
 
-**G. Find speakers on this network:** on by default. Sonorium looks for Google Cast, Sonos, DLNA, AirPlay, LinkPlay and HEOS speakers on the network. Changing it restarts Sonorium.
+**G. Find speakers on this network:** on by default. Changing it restarts Sonorium.
 
 ### Updates
 
@@ -269,7 +255,7 @@ A field is saved when you click away from it or press Tab; Sonorium then restart
 
 **A.** Shown when a new version is waiting. **Update now** installs it; **Later** hides the notice until a newer version is out.
 
-**B. Last checked** and **Check now:** when GitHub was last asked for a new version.
+**B. Last checked** and **Check now:** when Sonorium last checked for a new version.
 
 **C.** What the new version changes.
 
@@ -277,7 +263,7 @@ A field is saved when you click away from it or press Tab; Sonorium then restart
 
 **E. Install updates automatically:** off by default. When on, a new version installs as soon as it's found.
 
-**F. Update channel:** **Stable** gets the releases. **Preview** also gets test versions, which have new features first and may have problems.
+**F. Update channel:** **Stable** gets releases; **Preview** also gets test versions.
 
 How an update installs: [Checking for and installing updates](#checking-for-and-installing-updates).
 
@@ -325,10 +311,6 @@ The first line of the menu shows the result: **Sonorium is running**, **Sonorium
 
 Keyboard: press the Windows key, type `Sonorium`, then press Enter.
 
-### As a service, from Windows
-
-Windows' **Services** app (press the Windows key, type `services`, press Enter) lists the service as **Sonorium**, with **Start**, **Stop** and **Restart**. It does the same as the tray menu.
-
 ---
 
 ## Switching between a service and "When I sign in"
@@ -365,7 +347,7 @@ Sonorium stops, switches and starts again. **About** shows the new mode.
 
 **4:** Press Enter. Sonorium restarts on the new port.
 
-Sonorium's web page is then at `http://localhost:<port>` on this PC and at the address under **Port** from other devices. Firewall rules from an all-users install follow the change.
+Sonorium's web page is then at `http://localhost:<port>` on this PC and at the address under **Port** from other devices.
 
 ---
 
@@ -381,9 +363,11 @@ Sonorium's web page is then at `http://localhost:<port>` on this PC and at the a
 
 **3:** Click **Browse…** next to **Themes** or **Settings and data**.
 
+![Choose the folder, then Select Folder](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-folders-picker.png)
+
 **4:** Choose the new folder and click **Select Folder**.
 
-Sonorium stops, moves the folder's contents to the new place, and starts again. As a service, the service is given access to the new folder. A network share needs its address (`\\server\share`), not a drive letter: a service can't see drive letters mapped by a user.
+Sonorium stops, moves the folder's contents to the new place, and starts again. As a service, choose a network share by its address (`\\server\share`), not by a mapped drive letter.
 
 ---
 
@@ -397,7 +381,7 @@ Sonorium stops, moves the folder's contents to the new place, and starts again. 
 
 ![Click Check for updates](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-tray-updates.png)
 
-**2:** Click **Check for updates…**. The **Updates** page opens and checks GitHub.
+**2:** Click **Check for updates…**. The **Updates** page opens and checks for a new version.
 
 ![Click Update now](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-updates-now.png)
 
@@ -417,7 +401,7 @@ A Windows notification, **Sonorium &lt;version&gt; is available**, also offers *
 
 ### If an update doesn't install
 
-The updater writes what it did to `Updater-<date>.log` in the logs folder; for an all-users install, the update task writes to `C:\ProgramData\Sonorium\Updates\updater.log`.
+Attach the updater's log to a bug report: `Updater-<date>.log` in the logs folder, or for an all-users install `C:\ProgramData\Sonorium\Updates\updater.log`.
 
 ---
 
@@ -443,7 +427,7 @@ Each line starts with the time. When reporting a problem, **Save…** the log an
 
 The Sonorium app links to Sonorium with the **Link App** button on Sonorium's **Channels** page; the steps are in [Link App](https://sonorium.app/docs.html?page=Link-App).
 
-On Windows, the phone and the PC must be on the same network, and the app connects over HTTPS on port `8808`. An all-users install allows it in Windows Firewall; with **Install for me only**, allow Sonorium when Windows Firewall asks (see [Troubleshooting](#troubleshooting)).
+The phone and the PC must be on the same network. With **Install for me only**, allow Sonorium when Windows Firewall asks (see [Troubleshooting](#troubleshooting)).
 
 ---
 
@@ -457,8 +441,7 @@ On Windows, the phone and the PC must be on the same network, and the app connec
 
 **4:** Confirm with **Uninstall**. For an all-users install, Windows asks for administrator permission.
 
-Removed: the program, the service, the firewall rules, the update task and the start at sign-in.
-Kept: the themes, settings and data folders and the logs (see [Folders](#folders)). Delete those folders by hand to remove everything.
+Uninstalling keeps the themes, the settings and data, and the logs. To remove those too, note where they are on the **Folders** page before uninstalling, then delete the folders.
 
 ---
 
@@ -468,7 +451,7 @@ Kept: the themes, settings and data folders and the logs (see [Folders](#folders
 
 **Windows Firewall asks to allow Python.** With **Install for me only**, Windows Firewall may ask the first time Sonorium starts; the prompt names Python. Allow it on **Private networks** so speakers and phones can reach Sonorium.
 
-**The menu stays on "Sonorium is starting".** Another program may use the port. The **Logs** page then shows `[Errno 10048] error while attempting to bind on address ('0.0.0.0', 8008): [winerror 10048] only one usage of each socket address (protocol/network address/port) is normally permitted`. Change the port: [Changing the port](#changing-the-port).
+**The menu stays on "Sonorium is starting".** Another program may use the port. The **Logs** page then shows an error with `10048` in it. Change the port: [Changing the port](#changing-the-port).
 
 **Speakers aren't found.** Check that **Find speakers on this network** is on (**Connections**), that the PC and speakers are on the same network, and that the network is set to **Private** in Windows (Settings, **Network & internet**).
 
@@ -476,7 +459,7 @@ Kept: the themes, settings and data folders and the logs (see [Folders](#folders
 
 ## What's next
 
-Sonorium is running. The rest happens in the web UI and is the same on every install:
+Sonorium is running. The rest happens in Sonorium's web page and is the same on every install:
 
 1. [Turn on your speakers](https://sonorium.app/docs.html?page=Speakers#how-to-turn-a-speaker-on): Sonorium lists every speaker it finds, but uses only the ones you turn on.
 2. [Make your first channel](https://sonorium.app/docs.html?page=Channels#how-to-make-a-channel) and [play it](https://sonorium.app/docs.html?page=Channels#how-to-play-and-stop-a-channel).
