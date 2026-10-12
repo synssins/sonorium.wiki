@@ -1,10 +1,10 @@
 # Getting Started with Windows
 
-This page installs Sonorium on a Windows PC, from the download to Sonorium's web page open in your browser, and explains the tray icon and the settings window. When you're done, [What's next](#whats-next) sends you to the Sonorium documentation to turn on speakers and play your first channel.
+This page explains how to install Sonorium on a Windows PC or Windows Server, from the download to Sonorium's web page open in your browser, and how to use the tray icon and the settings window. When you're done, [What's next](#whats-next) sends you to the Sonorium documentation to turn on speakers and play your first channel.
 
 Other ways to run Sonorium: [Home Assistant app](Getting-Started-Home-Assistant) · [Docker](Getting-Started-Docker) · [Compare them](Getting-Started)
 
-The Windows app runs Sonorium on a Windows PC, with no Home Assistant needed. It has three parts:
+The Windows app runs Sonorium on a Windows PC or Windows Server, with no Home Assistant needed. It has three parts:
 
 - **Sonorium**: the program that mixes the themes and streams them to your speakers. It runs in the background and has no window; you use it through its web page.
 - **The tray icon**: the Sonorium icon by the clock. Its menu starts, stops and opens Sonorium, and its settings window holds the settings that decide how Sonorium runs on this PC: the port, the folders, the connections and updates.
@@ -35,7 +35,7 @@ Think of Sonorium as an engine and the tray icon as its dashboard: the dashboard
 
 ## Requirements
 
-- Windows 10 version 2004 or later, or Windows 11, 64-bit.
+- Windows 10 version 2004 or later, Windows 11, or Windows Server 2025; 64-bit.
 - About 335 MB of free disk space (the installer shows the exact amount).
 - Speakers on the same network as the PC: Google Cast, Sonos, DLNA, AirPlay, LinkPlay or HEOS. Sonorium finds them on the network.
 - Home Assistant and an MQTT broker are optional. With Home Assistant connected, Sonorium can also play to Home Assistant's speakers and use its floors and areas.
