@@ -62,7 +62,7 @@ Each track is known by its **key**: its path inside the theme without the extens
 | `Rain.wav` | `Rain` |
 | `Wind/Wind 1.wav` | `Wind/Wind 1` |
 
-Keys are what `metadata.json` and `presets.json` use to name tracks. The web UI shows only the part after the `/`. Two files with the same name and different extensions in one folder (`Rain.wav` and `Rain.mp3`) get the same key: give every file its own name.
+Keys are what `metadata.json` and `presets.json` use to name tracks. The web UI shows only the part after the `/`. Two files with the same name and different extensions in one folder (`Rain.wav` and `Rain.mp3`) get the same key: give each file a different name.
 
 ### Folder names
 
@@ -184,7 +184,7 @@ A linked file is an audio file of another theme, used by this theme without a co
 | `theme` | The source theme's `id` (from its `metadata.json`). |
 | `track` | The source track's key. Only real files can be linked, not another theme's links. |
 | Missing source | The link is kept and shown as **Missing**; it doesn't play. |
-| Export | **Export** copies linked files into the zip as normal files, so an exported theme stands on its own. |
+| Export | **Export** copies linked files into the zip as normal files, so an exported theme works without the theme it linked from. |
 
 Since a link points at a theme `id`, it only works on the install that has that theme. To share a theme with a linked file, export it from Sonorium, or copy the file in.
 
