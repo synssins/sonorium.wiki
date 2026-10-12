@@ -1,108 +1,82 @@
-# Requirements & Caveats
+# Requirements
 
-This page covers system requirements and known compatibility issues for running Sonorium.
-
----
-
-## Home Assistant Addon Requirements
-
-### Minimum Requirements
-- Home Assistant OS, Supervised, or Container installation
-- MQTT broker (Mosquitto addon recommended)
-- At least one media_player entity for audio output
-
-### Supported Architectures
-- **amd64** (x86-64)
-- **aarch64** (ARM64, Raspberry Pi 4/5)
+What Sonorium needs to run, per install, and what the speakers, the network and your sound files need. The installation steps are in each [Getting Started](Getting-Started) guide.
 
 ---
 
-## Proxmox / Virtualization Users
+## Per install
 
-### CPU Type Must Be Set to "host"
+| | Home Assistant app | Docker |
+|---|---|---|
+| **System** | Home Assistant OS or Supervised (apps need the Supervisor) | A Linux host with Docker and Docker Compose |
+| **Processor** | amd64 (x86-64) or aarch64 (64-bit ARM) | amd64 (x86-64) |
+| **MQTT broker** | Required: the Mosquitto broker app, started, with **Start on boot** on | Optional: for Home Assistant's controls |
+| **Home Assistant** | Itself | Optional: for its speakers, floors and areas, and text to speech |
+| **Network** | Port 8008 mapped (the default) | `network_mode: host`, or ports 8008 and 8808 published |
+| **Guide** | [Getting Started: Home Assistant app](Getting-Started-Home-Assistant) | [Getting Started: Docker](Getting-Started-Docker) |
 
-**If you run Home Assistant as a VM in Proxmox (or other hypervisors), you MUST configure the CPU type correctly.**
+For Windows, see [Getting Started on Windows](Getting-Started-Windows).
 
-Sonorium uses numpy for real-time audio processing. Numpy requires modern CPU instructions (AVX, SSE4) that are only available when the VM is configured to pass through the host CPU features.
+---
 
-#### Symptoms of Incorrect Configuration
+## Virtual machines
+
+Sonorium's audio processing needs the processor instruction set SSE4.2. A virtual machine with a basic, emulated CPU type hides it, and Sonorium stops at start with `Segmentation fault (core dumped)`, `Illegal instruction`, or, in the Home Assistant app's log:
+
 ```
-Segmentation fault (core dumped)
+FAILED: numpy import
+This CPU doesn't report SSE4.2. If Home Assistant runs in a virtual machine (Proxmox, etc.),
+set the VM's CPU type to 'host', then fully shut down and start the VM.
 ```
-The addon crashes immediately on startup with no other error message.
 
-#### The Fix
+**Fix in Proxmox:**
 
-1. **Shut down** your Home Assistant VM
-2. In Proxmox, select the VM → **Hardware** → **Processor**
-3. Change **Type** from `qemux86-64` (or similar) to **`host`**
-4. **Start** the VM
+1. Shut the VM down fully (a restart from inside the VM is not enough).
+2. Select the VM, then **Hardware › Processors**, and click **Edit**.
+3. Set **Type** to **host** and click **OK**.
+4. Start the VM.
 
-#### Why This Matters
+| CPU type | Works with Sonorium |
+|---|---|
+| `host` | Yes |
+| `kvm64`, `qemu64`, `x86-64-v1` | No |
+| `x86-64-v2-AES`, `x86-64-v3`, `x86-64-v4` | Yes |
 
-| CPU Type | What It Does | Numpy Works? |
-|----------|--------------|--------------|
-| `host` | Passes through your actual CPU features | **Yes** |
-| `qemux86-64` | Emulates a generic x86-64 CPU | No - segfaults |
-| `kvm64` | Basic KVM virtualized CPU | May work |
-| `Westmere`, `SandyBridge`, etc. | Emulates specific Intel CPUs | Varies |
-
-**Always use `host`** unless you have a specific reason not to (like live migration between different CPU types).
-
-#### Other Hypervisors
-
-- **VMware**: Use "Host" CPU passthrough
-- **Hyper-V**: Enable nested virtualization and use default processor
-- **VirtualBox**: Enable PAE/NX and use host CPU features
+Other hypervisors have the same setting under other names, such as "host CPU passthrough". `host` is the safe choice.
 
 ---
 
-## Docker Requirements
+## Speakers
 
-- A Docker host on **amd64** (x86-64). The image is `ghcr.io/synssins/sonorium:latest`.
-- The container on the host's network (`network_mode: host`), so it can find speakers on your network and speakers can reach it on port 8008.
-- Home Assistant and MQTT are optional: without them, Sonorium uses the speakers it finds on the network.
+| Install | Speakers Sonorium can play on |
+|---|---|
+| Home Assistant app | Any Home Assistant `media_player` entity: Google Cast (Chromecast, Nest Hub, Google Home), Sonos, Music Assistant players and most smart speakers with an integration |
+| Docker | Found on the network: Google Cast, Sonos, DLNA/UPnP, AirPlay, LinkPlay/Arylic and HEOS (Denon, Marantz); speakers added by address; Home Assistant's speakers when Home Assistant is linked |
 
-See [Docker](https://github.com/synssins/sonorium#docker) in the README for the compose file.
-
----
-
-## Standalone Windows App Requirements
-
-### Minimum Requirements
-- Windows 10 or later (64-bit)
-- No installation required (portable executable)
-
-### Optional
-- DLNA/UPnP speakers for network streaming
-- Sonos speakers (discovered automatically)
-- Arylic/Linkplay speakers
+A speaker plays Sonorium by fetching an MP3 stream from it, like an internet radio station. Details: [Speakers](Speakers).
 
 ---
 
-## Audio File Requirements
+## Network
 
-### Supported Formats
-- MP3
-- WAV
-- FLAC
-- OGG
-
-### Recommendations
-- **Sample rate**: 44.1kHz or 48kHz
-- **Bit depth**: 16-bit or 24-bit
-- **Channels**: Stereo preferred, mono supported
-- **Duration**: Any length (short files usually work best as Intermittent)
+- Speakers must reach Sonorium on **port 8008** (HTTP). Speakers on another subnet or VLAN need a route to it, and the stream address Sonorium gives them must be one they can reach: the `sonorium__stream_url` option in the Home Assistant app, [Stream URL](Advanced-Settings#stream-url) on **Settings › Advanced** in Docker.
+- **Port 8808** (HTTPS) is used by the Sonorium app for Android.
+- Finding speakers on the network (Docker) uses mDNS and SSDP broadcasts, which stay inside one network. Speakers on another network can be added by address.
+- Browsers and phones that use the web UI need port 8008 (or 8808), or Home Assistant's sidebar for the Home Assistant app.
 
 ---
 
-## Network Requirements
+## Sound files
 
-### For Network Speakers
-- Speakers must be on the same network/VLAN as the Sonorium server
-- HTTP port 8008 (or configured port) must be accessible
-- mDNS/Bonjour for speaker discovery (optional but recommended)
+| | |
+|---|---|
+| **Formats** | MP3, WAV, FLAC, OGG |
+| **Sample rate** | Any; 44.1 kHz or 48 kHz is typical |
+| **Channels** | Stereo or mono |
+| **Length** | Any. Long recordings (a minute or more) suit Background and Ebb & Flow; short sounds (a bird call, a door) suit Intermittent. See [Track Settings](Track-Settings). |
 
-### For Home Assistant Addon
-- MQTT broker accessible from the addon
-- Ingress enabled for sidebar access (default)
+---
+
+## Browsers
+
+The web UI works in current versions of Chrome, Edge, Firefox and Safari, on computers, tablets and phones. **Listen in your browser** and **Preview** play sound in the browser, which needs a device with audio output.

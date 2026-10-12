@@ -1,316 +1,252 @@
 # Themes
 
-## What is a theme?
+A theme is a folder of sound files (tracks) that Sonorium mixes into one stream. Each track plays in a different way: some all the time, some now and then, some rising and falling. The result is a scene that keeps changing instead of a recording on repeat.
 
-A theme is a folder containing audio files that blend together to create an ambient soundscape.
+**Think of it like this:** a "Rainstorm" theme might hold separate recordings of rain, thunder, wind and distant traffic. Rather than a pre-recorded rainstorm on repeat, you hear rain falling on the ground, on the roof and in the leaves of the trees. Thunder comes now and then, as often as you set it to. The rain ebbs and flows in waves, as it does in real life. What you hear is a storm, not a loop.
 
-When you play a theme on a Channel:
-- All audio files can play simultaneously (based on their settings)
-- Each file plays dynamically, based on the playback mode: Background, Intermittent or Ebb & Flow (files in Unassigned don't play)
-- You hear a layered soundscape that feels alive and dynamic
+This page covers the **Themes** page: finding, creating, importing, exporting and deleting themes, and their categories. What goes on inside a theme (its tracks, groups and presets) is set in the [Theme Editor](Theme-Editor). How each track plays is explained in [Track Settings](Track-Settings).
 
-**Think of it like this:** A "Rainstorm" theme might contain separate recordings for rain, thunder, wind, and distant traffic. Sonorium mixes these together by layering each sound file to build a dynamic audio environment. Rather than hear a pre-recorded rainstorm on repeat, you hear the background sound of rain falling, on the ground, on the roof, in the leaves of the trees. You may hear thunder intermittently, depending on how you choose to configure the playback for those files. The rain will "Ebb and Flow" in waves, just like it does in real life. What you hear is a realistic storm—not just a repetitive recording.
-
-Sonorium comes with three themes: **Sleigh Ride**, **Tavern** and **A Rainy Day... Or is it?**.
+Only an Admin can create, change, import and delete themes; a User sees them (see [Sign-in and Users](Sign-in-and-Users)).
 
 ---
 
-## How to create a theme
+## The bundled themes
 
-![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/make-sequence-1.png)
+Sonorium comes with three themes:
+
+| Theme | What it is | Presets |
+|---|---|---|
+| **A Rainy Day... Or is it?** | Light rain that can turn into a thunderstorm: rain and wind rise and fall, thunder cracks come and go. | Three presets, from light sprinkles (**Were those sprinkles?**) to a heavy storm; **Mild Summer Storm** is the default. Its sequence **Storm builds** plays them in order. |
+| **Sleigh Ride** | Falling snow, a horse-drawn carriage and bells. | **Just the ride** (default) and **Caroling in the sleigh**. |
+| **Tavern** | A medieval inn: a fire and pub chatter all the time, with glasses, cutlery, a door and a lute song now and then. | **Slow night at the inn** (default). |
+
+They are ordinary themes: you can change them, export them or delete them.
+
+---
+
+## Opening the Themes page
+
+![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-open-1.png)
 
 **1:** On the **Channels** page, click **Themes** in the menu on the left.
-
-![Step 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/create-theme-2.png)
-
-**2:** Click **Create theme** in the top right. A small box opens under the button.
-
-![Steps 3 and 4](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/create-theme-3.png)
-
-**3:** Type a name for the theme, for example "Forest Morning".
-
-**4:** Click **OK**. The theme is created and opens in the Theme Editor, ready for its sound files.
-
-If a category is selected on the Themes page when you create the theme, the new theme is put in that category.
-
----
-
-## How to add sound files
-
-In the Theme Editor:
-
-![Steps 1 and 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-upload.png)
-
-**1:** Click **Upload**, above the list of tracks. A menu opens.
-
-**2:** Choose where the files go:
-- **2a: Unassigned** for files you haven't decided on yet.
-- **2b:** one of the theme's groups, to put the files straight into it.
-
-**3:** Your computer's file window opens. Select one or more sound files and confirm.
-
-Sonorium accepts MP3, WAV, FLAC and OGG files. Files uploaded to **Unassigned** don't play until you give them a Mode, or drag them into a section or a group (see [Track Settings](Track-Settings)).
-
-A file added while the theme is playing joins the mix at once, and starts playing as soon as it has a Mode. A removed file leaves the mix. No need to restart.
 
 ---
 
 ## The Themes page
 
-![The Themes page](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-page.png)
+![The Themes page](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-parts.png)
 
-- **A: Search:** finds themes by name or description.
-- **B: Categories:** shows only the themes in one category. **★ Favorites** shows the themes you starred; **All** shows everything. The number on each is how many themes it holds.
-- **C: Sort:** by name, or with the most tracks first.
-- **D: Cards / List:** shows the themes as cards or as a table.
-- **E: Star:** marks the theme as a favorite.
-- **F: Preview:** plays the theme in this browser, so you can hear it without sending it to a speaker. Click it again to stop.
-- **G: Edit:** opens the theme in the Theme Editor.
-- **H: ⋯ on a theme:** **Export** and **Delete**.
-- **I: ⋯ on the page:** **Import theme**, **Manage categories** and **Refresh**.
-- **J: Create theme:** see [How to create a theme](#how-to-create-a-theme).
+- **A: Search themes:** finds themes whose name or description contains what you type. The **×** in the box clears it.
+- **B: Category chips:** **All** shows every theme; **★ Favorites** shows the themes you starred; every other chip shows the themes in that category. The number on each chip is how many themes in it match the search. When nothing matches, the page says **No themes match**, with a **Clear filters** button.
+- **C: Count:** how many themes Sonorium has. On a phone, a line above the list also says how many are shown, for example "3 themes".
+- **D: Sort:** **Name** (A to Z), or **Most tracks** first.
+- **E: Cards / List:** shows the themes as cards, or as a table with the columns **Name**, **Categories**, **Tracks** and **★**. A phone always shows cards. Sonorium remembers the choice in this browser.
+- **F: ★:** adds the theme to **Favorites**, or removes it (☆). A message confirms "Added to favorites" or "Removed from favorites".
+- **G: Preview:** plays the theme in this browser (see [The preview player](#the-preview-player)). It can't be clicked for a theme with no tracks.
+- **H: Edit:** opens the theme in the [Theme Editor](Theme-Editor).
+- **I: Channel badge:** the green badge names the channel playing this theme now. When several channels play it, it shows the first and "+1", "+2" and so on; point at it to see all their names.
+- **J: ⋯:** **Export** and **Delete…** for this theme (see [How to export a theme](#how-to-export-a-theme) and [How to delete a theme](#how-to-delete-a-theme)).
+- **K: Create theme:** see [How to create a theme](#how-to-create-a-theme).
+- **L: ⋯:** **Import theme…**, **Manage categories…** and **Refresh**. **Refresh** scans the theme folders again, for themes copied in or changed on disk.
+- **M: ?:** the page's help.
 
----
-
-## The Theme Editor
-
-The Theme Editor is where a theme's name, sound files and presets are set. Open it with **Edit** on the theme's card.
-
-![The top of the Theme Editor](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-top.png)
-
-- **A: Icon:** the picture shown for the theme. Click it to pick another.
-- **B: Name:** the theme's name as Sonorium shows it. The folder on disk keeps its own name.
-- **C: Categories:** type a category's name and press Enter to add it. Existing categories are suggested as you type; a new name creates a new category. Click **×** on a category to remove it.
-- **D: Description:** a short line about the theme, shown on its card.
-- **E: Sequences:** the theme's sequences (see [Sequences and Playlists](Sequences-and-Playlists)).
-- **F: Preview mix:** plays the theme in this browser while you edit it, without sending it to a speaker.
-- **G: Upload:** adds sound files (see [How to add sound files](#how-to-add-sound-files)).
-- **H: Add from another theme:** uses a file from another theme without copying it (see [Files from another theme](#files-from-another-theme)).
-- **I: Reset all:** puts every track and group back to default settings. Sonorium asks you to confirm first.
-- **J: ?:** the editor's help.
-- **K: ⋯:** **Export theme**.
-
-![A section of the track list](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-sections.png)
-
-The track list is split into sections by playback mode: **Unassigned** (does not play until assigned to a mode), **Background**, **Intermittent** and **Ebb & Flow**. Every section is always shown, even empty. Each mode and its settings are explained in [Track Settings](Track-Settings).
-
-- **L: New group:** makes a group in this section.
-- **M: Mode:** how the track plays. Picking another mode moves the track to that section.
-- **N: Mute:** turns the track off without losing its settings.
-- **O: ⋯ on a track:** **Fade in** and **Fade out**, the mode's own settings, **Move to**, **New group** and **Reset track**.
-
-![The bottom of the Theme Editor](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-footer.png)
-
-- **P: Preset:** the preset you are editing. **Current settings** is the theme with no preset. Picking a preset loads it.
-- **Q: ⋯:** **Rename**, **Set as default**, **Import**, **Export** and **Delete** for presets (see [Presets](Presets)).
-- **R: New:** makes a new preset from the current mix.
-- **S: Save Preset:** Saves loaded preset
-- **T: Save Theme:** Saves theme with all changes (presets, name, etc) Required after saving a preset.
-- **U: Cancel:** Reverts unsaved changes.
-
-**Hearing your changes:** a change in the editor is heard straight away on channels playing the theme with no preset (**Default settings**), and in **Preview mix**. A channel playing a preset keeps that preset's saved values until you click **Save Preset**; then it glides to the new ones.
+Each card also shows the theme's icon, its number of tracks ("14 tracks", or "No tracks"), its description and its categories.
 
 ---
 
-## Files from another theme
+## How to create a theme
 
-A theme can use a sound file from another theme without copying it, like rain over a campsite or a storm over a tavern. The file stays in its own theme; this theme plays it from there.
+A new theme is empty: you add its sound files in the Theme Editor afterwards.
 
-![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-1.png)
+**1:** On the **Channels** page, click **Themes** in the menu on the left (see [Opening the Themes page](#opening-the-themes-page)).
 
-**1:** In the Theme Editor, click **Add from another theme**. A window lists your other themes.
+![Steps 2 to 4](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-create-2.png)
 
-![Step 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-2.png)
+**2:** Click **Create theme** in the top right. The **New theme** box opens under the button.
 
-**2:** Click the theme that holds the file you want. Its files are listed.
+**3:** Type a name for the theme, for example "Mountain Lake" (up to 80 characters).
 
-![Steps 3, 4 and 5](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-3.png)
+**4:** Click **OK**.
 
-**3:** Click ▶ to listen to a file in this browser.
+The message "Created "Mountain Lake"" appears and the theme opens in the [Theme Editor](Theme-Editor), ready for its sound files (see [How to add sound files](Theme-Editor#how-to-add-sound-files)). If a category chip was selected on the Themes page, the new theme is put in that category.
 
-**4:** Tick the box next to each file you want.
+To build a theme folder by hand instead, see [Theme Format](Theme-Format).
 
-**5:** Click **Add**.
+**Keyboard:** press the Enter key instead of clicking **OK**. Press the Esc key to close the box without creating a theme.
 
-The files are added to **Unassigned**, muted, so the theme sounds the same as before. Give each one a Mode, then make a preset that turns them on (and turns off what they replace). For example: your "Campsite" theme has crickets, a fire and an owl. Link the rain from your "Rainy Day" theme and put it in Background. Make a preset called "Rain" that turns the rain on and mutes the crickets. Switch a channel to "Rain" and the rain fades in while the crickets fade out. A preset that turns on a linked file is marked **⚭**.
+---
 
-**Good to know:**
-- Nothing is copied, and the other theme is never changed.
-- If the other theme or the file is deleted, the track shows **Missing** and doesn't play. Its settings are kept.
-- **Remove link** in the track's **⋯** menu removes the file from this theme. The file in the other theme stays.
-- Exporting a theme copies its linked files into the zip, so a shared theme is complete.
+## How to import a theme
+
+Importing adds a theme from a .zip file made by **Export** on another Sonorium (or on this one, as a backup).
+
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
+
+![Steps 2 and 3](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-import-2.png)
+
+**2:** Click **⋯** in the top right.
+
+**3:** Click **Import theme…**. Your computer's file window opens.
+
+**4:** Pick the .zip file and confirm (usually **Open**).
+
+The message "Importing theme..." appears, then the theme is added to the list. What to expect:
+
+- The imported theme always gets a new ID, so it never replaces a theme you already have. If a theme folder with the same name exists, the new folder gets "_1" (then "_2", and so on) after its name.
+- Its sound files, settings, presets and sequences come with it.
+- A theme from an older version of Sonorium is converted to the current format as it is imported.
+
+---
+
+## How to export a theme
+
+Exporting saves a theme as a .zip file: its sound files, its settings (`metadata.json`), and its presets and sequences (`presets.json`). Files the theme uses from other themes (see [Files from another theme](Theme-Editor#files-from-another-theme)) are copied into the zip, so the exported theme is complete.
+
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
+
+![Steps 2 and 3](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-export-2.png)
+
+**2:** Click **⋯** on the theme's card.
+
+**3:** Click **Export**.
+
+The message "Preparing export..." appears, then the browser downloads the file, named after the theme's folder (for example `Tavern.zip`), and the message "Exported: Tavern.zip" confirms it. A large theme can take a few seconds.
+
+The Theme Editor's **⋯** menu has the same command (**Export theme**).
+
+---
+
+## How to delete a theme
+
+Deleting removes the theme's folder from disk, with its sound files, presets and sequences. It can't be undone: export the theme first if you may want it back.
+
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
+
+![Steps 2 and 3](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-delete-2.png)
+
+**2:** Click **⋯** on the theme's card.
+
+**3:** Click **Delete…**. A box asks **Delete "Tavern"?**
+
+![Step 4](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-delete-3.png)
+
+**4:** Click **Delete**.
+
+The message "Theme "Tavern" deleted" appears and the card disappears. Other themes that used one of its files (see [Files from another theme](Theme-Editor#files-from-another-theme)) now show that track as **Missing**.
+
+**Keyboard:** press the Esc key to close the box without deleting.
 
 ---
 
 ## Categories
 
-![Manage categories and import](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-menu.png)
+Categories sort themes into groups such as "Weather", "Nature" or "Christmas". A theme can be in several categories. Each category gets a chip on the Themes page.
 
-**1:** On the **Themes** page, click **⋯** in the top right.
+### How to put a theme in a category
 
-**2b:** Click **Manage categories…** to add, rename or remove categories.
+In the [Theme Editor](Theme-Editor), type the category's name in the **Categories** field and press the Enter key, then click **Save theme**. A name that doesn't exist yet creates the category. See [The top of the editor](Theme-Editor#the-top-of-the-editor).
 
-To put a theme in a category, type the category's name in the theme's **Categories** box in the Theme Editor.
+### How to add a category
 
----
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
 
-## Exporting and importing
+![Steps 2 and 3](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-categories-2.png)
 
-**Export:** saves a theme as a zip file, with its sound files, settings, presets and sequences, to back it up or share it.
+**2:** Click **⋯** in the top right.
 
-![Export a theme](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-export.png)
+**3:** Click **Manage categories…**. The **Categories** window opens. It lists every category, with how many themes are in it.
 
-**1:** On the **Themes** page, click **⋯** on the theme's card.
+![Steps 4 to 6](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-categories-3.png)
 
-**2:** Click **Export**. The zip file downloads.
+**4:** Click the **New category** box and type a name, for example "Ocean" (up to 60 characters).
 
-You can also export from the Theme Editor's **⋯** menu (**Export theme**).
+**5:** Click **Add**. **Add** can't be clicked while the box is empty or the name already exists.
 
-**Import:** adds a theme from a zip file. On the **Themes** page, click **⋯** in the top right (step 1 in the picture under [Categories](#categories)), then **Import theme…** (**2a**), and choose the zip file. The theme appears in the list. An imported theme gets a new ID, so it never replaces one you already have.
+**6:** Click **Done**.
 
----
+The new category gets a chip on the Themes page. It holds no themes until you put one in it.
 
-## Building Great Themes
+**Keyboard:** press the Enter key instead of clicking **Add**; press the Esc key to close the window.
 
-### The Layer Approach
+### How to delete a category
 
-The best themes combine different types of sounds:
+Deleting a category takes it off every theme in it. The themes stay.
 
-| Layer Type | Description | Examples | Typical Settings |
-|------------|-------------|----------|------------------|
-| **Base Layer** | Constant background that establishes the space | Room tone, steady rain, ocean waves, crowd murmur | Background |
-| **Dynamic Layer** | Sounds whose volume changes | Wind gusts, bird chorus, surf | Ebb & Flow, with Duration and Rise to taste |
-| **Accent Layer** | Brief sounds that add interest | Thunder claps, bird calls, door sounds | Intermittent, 10-40% Interval |
-| **Feature Layer** | Optional standout elements | Music, voices, distinctive sounds | Often a group, so they take turns |
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
 
-### Example: Building a Forest Theme
+**2:** Click **⋯** in the top right.
 
-**Base layers (always playing):**
-- `forest_ambience.mp3` - General background hum of forest
-- `stream_flowing.mp3` - Nearby water sounds
+**3:** Click **Manage categories…** (see the pictures above).
 
-**Dynamic layers (volume changes):**
-- `bird_chorus.mp3` - Birds singing, swelling and fading (Ebb & Flow)
-- `wind_leaves.mp3` - Wind through trees, in gusts (Ebb & Flow, Rise toward Sudden)
+![Step 4](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-categories-del-1.png)
 
-**Accent layers (occasional):**
-- `owl_call.mp3` - Distant owl (Intermittent, 20% Interval)
-- `woodpecker.mp3` - Woodpecker tapping (Intermittent, 25% Interval)
-- `branch_crack.mp3` - Twig snapping (Intermittent, 15% Interval)
+**4:** Click the bin icon on the category's row. The row asks, for example, **Delete "Nature"? (1 theme)**.
 
-**Result:** the forest is never quite the same twice. The birds and the wind move between quiet and loud, and an owl call or a snapping branch turns up now and then.
+![Step 5](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-categories-del-2.png)
+
+**5:** Click **Delete**.
+
+**6:** Click **Done**.
 
 ---
 
----
+## The preview player
 
-## Bundled Starter Themes
+**Preview** plays a theme in the browser you're using, so you can hear it without sending it to a speaker. Speakers and channels are not touched. The theme plays with the theme's settings (no preset).
 
-Sonorium includes three themes to get you started: Sleigh Ride, Tavern, and "A Rainy Day... Or is it?". Two of them:
+![The preview player](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-preview.png)
 
-### Sleigh Ride
-Winter ambience featuring:
-- Sleigh bells and jingles
-- Horse-drawn carriage sounds
-- Gentle snowfall
-- Christmas bells
+- **A:** the theme being previewed, after **Local Preview:**.
+- **B:** pause and play.
+- **C:** the preview's volume, 0 to 100% (80% when it opens). It changes only this browser's volume.
+- **D: ×:** stops the preview and closes the player.
+- **E: Stop:** the card's **Preview** button becomes **Stop** while it plays.
 
-Listen to how the sleigh bells and horse sounds come and go (Intermittent) while the snow provides a constant backdrop (Background).
-
-### Tavern
-Medieval inn atmosphere with:
-- Crackling fireplace (Background)
-- Pub background chatter (Background)
-- Lute music - Greensleeves (in a group, so songs don't overlap)
-- Clinking glasses and dishes (Intermittent)
-- Occasional door sounds (Intermittent)
-
-Notice how the lute plays periodically without overlapping with itself, creating the feel of a bard performing between songs.
+Only one theme previews at a time: previewing another theme stops the first. The sound starts after a moment, while the browser fills its buffer. To hear a theme while you change it, use **Preview mix** in the [Theme Editor](Theme-Editor).
 
 ---
 
----
+## Where theme folders live
 
-## Audio Quality Tips
+Every theme is a folder in Sonorium's media folder:
 
-### Sample Rates
-- Use consistent sample rates (44.1kHz or 48kHz)
-- Mixing different sample rates works but may affect quality
+- **Home Assistant app:** `/media/sonorium`, in Home Assistant's **media** folder (with the Samba share add-on, it is the `sonorium` folder in the `media` share).
+- **Docker:** the folder you map to `/media/sonorium` in your compose file. In the example compose file it is `./sonorium/media` next to the compose file.
 
-### Bitrates
-- Higher bitrates (192kbps+) sound better but use more bandwidth
-- 128kbps is acceptable for most ambient sounds
-- Consider your network and speaker quality
+Each theme folder holds its sound files, a subfolder for each of its groups, and two settings files: `metadata.json` (the theme's name, description, icon, categories and each track's and group's settings) and `presets.json` (its presets and sequences). A theme folder copied into the media folder by hand shows up after **⋯ › Refresh** on the Themes page.
 
-### Volume Normalization
-- Normalize your files to similar volume levels before importing
-- This makes it easier to balance the mix in Sonorium
-- If one track is much louder than others, reduce it in an audio editor first
-
-### File Lengths
-| Length | Typical Use | Notes |
-|--------|-------------|-------|
-| **1+ minutes** | Background ambience | Great for base layers; longer feels less repetitive |
-| **15-60 seconds** | Background, Ebb & Flow or Intermittent | Medium-length sounds work well in any mode |
-| **Under 15 seconds** | Accent sounds | Usually best as Intermittent, to avoid annoying repetition |
+To build one by hand, see [Theme Format](Theme-Format).
 
 ---
 
-## Creating Realistic Ambience
+## Building good themes
 
-### Variation is Key
+### The layer approach
 
-The difference between "ambient sound" and "annoying loop" is variation. Real environments change constantly:
-- Rain intensity fluctuates
-- Wind comes in gusts
-- Birds don't sing continuously
-- Traffic ebbs and flows
+Most good themes combine four kinds of sound:
 
-Use Ebb & Flow, Intermittent and groups to recreate this natural variation.
+| Layer | What it does | Examples | Playback mode |
+|---|---|---|---|
+| **Base** | The steady sound that sets the place | Steady rain, a stream, a fire, room tone | Background (several recordings in a Merry-go-round group) |
+| **Movement** | Sounds whose level drifts | Wind, surf, a bird chorus | Ebb & Flow |
+| **Accents** | Short sounds now and then | A bird call, a thunder crack, a door | Intermittent, Interval 15 to 40% |
+| **Features** | Sounds that must not overlap | Songs, voices, thunder | An Intermittent group, so they take turns |
 
-### Avoid Common Mistakes
+The modes are explained in [Track Settings](Track-Settings).
 
-**Mistake: Everything in Background**
-- Result: every sound plays all the time, which is overwhelming and artificial
-- Fix: Keep Background for 1-2 base layers. Use Ebb & Flow and Intermittent for the rest
+**Example: a forest morning.** A stream in Background, and three forest recordings in a Merry-go-round group for the bed. Wind in the leaves in Ebb & Flow with a narrow volume range, and gusts in Ebb & Flow with a wide one and a Sudden Rise. An owl and a woodpecker in Intermittent. A cuckoo, a jay and a wren in an Intermittent group, so only one bird calls at a time. The forest is never quite the same twice.
 
-**Mistake: Short sounds in Background mode**
-- Result: A 3-second bird call repeating every 3 seconds
-- Fix: Use Intermittent for short sounds
+### Common mistakes
 
-**Mistake: Multiple similar sounds playing together**
-- Result: Three different lute songs overlapping, sounding like chaos
-- Fix: Put similar featured sounds in an Intermittent group so only one plays at a time
+- **Everything in Background.** Every sound plays all the time, which is tiring and unnatural. Keep Background for one or two base sounds.
+- **Short sounds in Background.** A 3-second bird call repeating every 3 seconds sounds like a broken record. Put short sounds in Intermittent.
+- **Similar sounds that pile up.** Three thunder cracks at once sound fake. Put them in an Intermittent group so they take turns.
+- **A recording that fades in and out, in Background.** The theme goes quiet each time it loops. Put it in a Merry-go-round group with a Crossfade at least as long as the file's fade, or set its **Fade in** and **Fade out** (see [Track Settings](Track-Settings)).
 
-**Mistake: A looping recording that fades in and out on its own**
-- Result: The theme goes quiet each time the file loops
-- Fix: Put it in a Background group (Merry-go-round) with a Crossfade at least as long as the file's fade
+### Preparing sound files
 
----
-
----
-
-## Theme files on disk
-
-Each theme is a folder. Next to its sound files, Sonorium keeps two settings files:
-- `metadata.json`: the theme's name, description, icon, categories, favorite, and each track's and group's settings.
-- `presets.json`: the theme's presets and sequences.
-
-A group is a subfolder of the theme's folder. When files are added or removed, both settings files follow: a new file gets default settings, and the settings of a removed file are deleted. When Sonorium converts a theme to a newer format, it keeps the old files next to it as backups (ending in `.bak`).
-
----
-
-## Troubleshooting
-
-### Theme Not Appearing
-- Click **⋯** in the top right of the Themes page, then **Refresh**.
-- If you copied the folder in yourself, check it is in the media folder (`/media/sonorium/` in Home Assistant) and holds supported files (MP3, WAV, FLAC, OGG).
-- Check the log (**Settings → Logs**) for errors.
-
-### Theme Has No Sound
-- Tracks in **Unassigned** don't play: give them a Mode, or drag them into a section.
-- Check the tracks aren't muted, and their volume isn't 0%.
-
-### Settings Not Saving
-- Track changes are saved as you make them; presets are saved with **Save Preset**, and the name, description, categories and icon with **Save Theme**. **Cancel** reverts unsaved changes.
-- Check the log (**Settings → Logs**) for permission errors writing to the media folder.
+- **Formats:** .mp3, .wav, .flac and .ogg.
+- **Levels:** bring the files to similar loudness in an audio editor before uploading. The mix is easier to balance, and no file has to sit at a very low volume.
+- **Sample rates:** use one sample rate for a theme's files (44.1 or 48 kHz) where you can.
+- **Bit rates:** 128 kbps is enough for most ambient sound; 192 kbps or more for music.
+- **Lengths:** longer files repeat less noticeably. Use files of a minute or more for Background, and keep files under 15 seconds for Intermittent accents.

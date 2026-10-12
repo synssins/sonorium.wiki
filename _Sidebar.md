@@ -1,43 +1,51 @@
-## Navigation
-
 **[Home](Home)**
 
-**[Requirements & Caveats](Requirements)** ⚠️
+### Getting started
+- [Pick your path](Getting-Started)
+- [Home Assistant app](Getting-Started-Home-Assistant)
+- [Docker](Getting-Started-Docker)
+- [Windows](Getting-Started-Windows)
+- [Requirements](Requirements)
 
-### Getting Started
-- [Getting Started](Getting-Started)
+### Playing
+- [Channels](Channels)
+- [Status](Status)
+
+### Themes
 - [Themes](Themes)
-- [Speakers](Speakers)
-
-### Configuration
+- [Theme Editor](Theme-Editor)
 - [Track Settings](Track-Settings)
 - [Presets](Presets)
 - [Sequences and Playlists](Sequences-and-Playlists)
-- [Plugins](Plugins)
+
+### Speakers and sound
+- [Speakers](Speakers)
+- [Audio Settings](Audio-Settings)
 - [Advanced Settings](Advanced-Settings)
 
-### Access
+### People and access
 - [Sign-in and Users](Sign-in-and-Users)
+- [Keys](Keys)
+- [Link App](Link-App)
+- [Zones](Zones)
 
-### Home Assistant
-- [HA Integration](Home-Assistant-Integration)
+### Connecting
+- [Announcements](Announcements)
+- [Home Assistant Integration](Home-Assistant-Integration)
 - [MQTT Entities](MQTT-Entities)
 - [Dashboard Cards](Dashboard-Cards)
 - [Dashboard Examples](Dashboard-Examples)
 - [Automation Examples](Automation-Examples)
-
-### Standalone App
-- [Windows App](Standalone-App)
+- [Plugins](Plugins)
 
 ### Help
 - [Troubleshooting](Troubleshooting)
 
----
-
-### Developer Reference
+### For developers
 - [API Reference](API-Reference)
 - [Plugin Development](Plugin-Development)
+- [Theme Format](Theme-Format)
 
 ---
 
-[GitHub Repository](https://github.com/synssins/sonorium)
+[GitHub](https://github.com/synssins/sonorium) · [sonorium.app](https://sonorium.app)
