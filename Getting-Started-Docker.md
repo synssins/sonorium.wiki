@@ -1,6 +1,6 @@
 # Getting Started with Docker
 
-This page installs Sonorium as a Docker container, from an empty folder to the Sonorium web UI open in your browser. When you're done, [What's next](#whats-next) sends you to Sonorium's documentation to turn on speakers and play your first channel.
+This page explains how to install Sonorium as a Docker container, from an empty folder to the Sonorium web UI open in your browser. When you're done, [What's next](#whats-next) links to Sonorium's documentation for turning on speakers and playing your first channel.
 
 The Docker version runs on any machine that runs Docker, with or without Home Assistant. It finds the speakers on your network (Google Cast, Sonos, DLNA/UPnP, AirPlay, LinkPlay/Arylic and HEOS), and can also use Home Assistant's speakers and publish its controls to Home Assistant over MQTT if you link them.
 

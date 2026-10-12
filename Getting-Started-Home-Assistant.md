@@ -1,6 +1,6 @@
 # Getting Started with the Home Assistant app
 
-This page installs Sonorium as a Home Assistant app (an add-on), from the add-on store to the Sonorium web UI open in Home Assistant's sidebar. When you're done, [What's next](#whats-next) sends you to Sonorium's documentation to turn on speakers and play your first channel.
+This page explains how to install Sonorium as a Home Assistant app (an add-on), from the add-on store to the Sonorium web UI open in Home Assistant's sidebar. When you're done, [What's next](#whats-next) links to Sonorium's documentation for turning on speakers and playing your first channel.
 
 The Home Assistant app runs inside Home Assistant, the way an app runs on a phone. It plays on the speakers Home Assistant already knows (its `media_player` entities), uses Home Assistant's floors and areas, lets every Home Assistant user in with the role they have there, and gives Home Assistant switches, selects and dashboard cards for every channel.
 
