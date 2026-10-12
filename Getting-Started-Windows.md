@@ -40,7 +40,7 @@ Think of Sonorium as an engine and the tray icon as its dashboard: the dashboard
 - Speakers on the same network as the PC: Google Cast, Sonos, DLNA, AirPlay, LinkPlay or HEOS. Sonorium finds them on the network.
 - Home Assistant and an MQTT broker are optional. With Home Assistant connected, Sonorium can also play to Home Assistant's speakers and use its floors and areas.
 
-Nothing else needs installing: the installer brings everything Sonorium needs, including its copy of Python, and doesn't change any Python already on the PC.
+The installer is self-contained: nothing else needs installing.
 
 ---
 
@@ -253,13 +253,13 @@ A field is saved when you click away from it or press Tab; Sonorium then restart
 
 **B. Address:** Home Assistant's address, for example `http://homeassistant.local:8123`.
 
-**C. Access token:** a long-lived access token from your Home Assistant profile (in Home Assistant: your profile, **Security**, **Long-lived access tokens**, **Create token**). Windows encrypts it for the account Sonorium runs as. After saving, the box shows dots instead of the token; leaving it empty keeps the saved token. **Test** tries the address and token as typed, without saving them.
+**C. Access token:** a long-lived access token from your Home Assistant profile (in Home Assistant: your profile, **Security**, **Long-lived access tokens**, **Create token**). After saving, the box shows dots instead of the token; leaving it empty keeps the saved token. **Test** tries the address and token as typed, without saving them.
 
 **D. Use MQTT:** on, Sonorium's channels appear in Home Assistant, for dashboards and automations.
 
 **E. Broker:** the MQTT broker's address and port (`1883` by default).
 
-**F. Username and password:** the broker login. The password is encrypted like the access token. **Test** tries the values as typed.
+**F. Username and password:** the broker login. **Test** tries the values as typed.
 
 **G. Find speakers on this network:** on by default. Sonorium looks for Google Cast, Sonos, DLNA, AirPlay, LinkPlay and HEOS speakers on the network. Changing it restarts Sonorium.
 
@@ -333,7 +333,7 @@ Windows' **Services** app (press the Windows key, type `services`, press Enter) 
 
 ## Switching between a service and "When I sign in"
 
-Sonorium must be installed for all users. Your channels, themes and settings come across; the Home Assistant access token and the MQTT password don't, because Windows encrypts them for one account. Type them again on the **Connections** page after switching.
+Sonorium must be installed for all users. Your channels, themes and settings come across. The Home Assistant access token and the MQTT password don't: type them again on the **Connections** page after switching.
 
 ![The Sonorium icon](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/windows-tray-icon.png)
 
@@ -406,7 +406,7 @@ Sonorium stops, moves the folder's contents to the new place, and starts again. 
 What happens next:
 
 - The tray icon and the settings window close, and Sonorium stops.
-- The update downloads and installs in the background, without asking for administrator permission. The download is checked against the checksum GitHub publishes for it before anything runs.
+- The update downloads and installs in the background, without asking for administrator permission.
 - Sonorium and the tray icon start again on the new version. **About** shows it.
 
 A Windows notification, **Sonorium &lt;version&gt; is available**, also offers **Update now** when the automatic check finds one.
@@ -435,7 +435,7 @@ The updater writes what it did to `Updater-<date>.log` in the logs folder; for a
 
 **3:** Click **Errors** to see only errors, or type in **Search**.
 
-Each line starts with the time. Lines from SonoriumHost, the program that runs Sonorium in the background, start with **Host:**, for example `Host: Running as the Windows service (version …, server …)` at each start. When reporting a problem, **Save…** the log and attach it.
+Each line starts with the time. When reporting a problem, **Save…** the log and attach it to the report.
 
 ---
 
@@ -466,7 +466,7 @@ Kept: the themes, settings and data folders and the logs (see [Folders](#folders
 
 **"Windows protected your PC" when running the installer.** The installer isn't signed yet. Click **More info**, then **Run anyway**.
 
-**Windows Firewall asks to allow Python.** With **Install for me only**, the installer can't add firewall rules, so Windows Firewall may ask the first time Sonorium starts. Allow it on **Private networks**; without it, speakers and phones can't reach Sonorium.
+**Windows Firewall asks to allow Python.** With **Install for me only**, Windows Firewall may ask the first time Sonorium starts; the prompt names Python. Allow it on **Private networks** so speakers and phones can reach Sonorium.
 
 **The menu stays on "Sonorium is starting".** Another program may use the port. The **Logs** page then shows `[Errno 10048] error while attempting to bind on address ('0.0.0.0', 8008): [winerror 10048] only one usage of each socket address (protocol/network address/port) is normally permitted`. Change the port: [Changing the port](#changing-the-port).
 
